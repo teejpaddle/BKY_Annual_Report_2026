@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BKY Annual Report 2026</title>
+  <meta name="description" content="BKY Annual Report, 2026 Edition. Interactive digital edition.">
+  <meta name="theme-color" content="#262320">
+  <link rel="preload" href="assets/fonts/GreaterTheory.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="tb-btn" id="tocBtn" aria-controls="toc" aria-expanded="false" title="Contents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span class="tb-label">Contents</span>
+    </button>
+    <div class="topbar__title">
+      <span class="brand">BKY Annual Report</span>
+      <span class="where" id="where" aria-live="polite"></span>
+    </div>
+    <div class="topbar__actions">
+      <button class="tb-btn" id="draftBtn" aria-pressed="true" title="Show or hide draft notes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M14 4v5h5"/></svg>
+        <span class="tb-label">Draft notes</span>
+      </button>
+      <button class="tb-btn" id="zoomBtn" aria-pressed="false" title="Zoom in to read">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+        <span class="tb-label">Zoom</span>
+      </button>
+      <button class="tb-btn" id="spreadBtn" aria-pressed="false" title="Two-page spreads">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8v12H3zM13 6h8v12h-8z"/></svg>
+        <span class="tb-label">Spreads</span>
+      </button>
+      <button class="tb-btn" id="fsBtn" title="Full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="Report pages">
+    <div class="scroller" id="scroller">
+      <div class="book-wrap" id="bookWrap">
+        <div class="book" id="book"></div>
+      </div>
+    </div>
+    <button class="turn turn--prev" id="prevBtn" aria-label="Previous page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="turn turn--next" id="nextBtn" aria-label="Next page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </main>
+
+  <footer class="bottombar">
+    <button class="bb-btn" id="firstBtn" aria-label="First page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-7 7 7 7"/></svg>
+    </button>
+    <input type="range" id="scrub" min="1" max="1" value="1" aria-label="Go to page">
+    <span class="pageno" id="pageno"></span>
+    <button class="bb-btn" id="lastBtn" aria-label="Last page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l7 7-7 7"/></svg>
+    </button>
+  </footer>
+
+  <nav class="toc" id="toc" aria-label="Contents" hidden>
+    <div class="toc__head">
+      <span>Contents</span>
+      <button class="tb-btn" id="tocClose" aria-label="Close contents">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="toc__body" id="tocBody"></div>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="rotate-hint" id="rotateHint" hidden>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M38 30a14 14 0 0 1-14 12M38 30l-3 4M38 30l3 4"/></svg>
+    <p>Turn your phone sideways for larger pages, or use <strong>Zoom</strong> to read.</p>
+    <button id="rotateDismiss">Got it</button>
+  </div>
+
+  <noscript><p class="noscript">This digital edition needs JavaScript turned on.</p></noscript>
+
+  <script src="content/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
